@@ -1,36 +1,144 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# 🛠️ Project Structure & Component Design Guide
 
-First, run the development server:
+This guide outlines conventions and best practices for building scalable, maintainable components and organizing a Next.js (App Router) project using TypeScript.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+## 📦 Folder Structure
+
+```
+/app                        # Next.js App Router pages and layouts
+  /dashboard                # Example route group
+    layout.tsx
+    page.tsx
+
+/components                 # Reusable UI components
+  /common                   # Generic UI (Button, Input, Modal)
+  /scope                    # Individual components used in a single components.
+  /layout                   # Layout-related components
+  /dashboard                # Specific to dashboard pages only
+
+/hooks                      # All React/Next.js custom hooks
+  useAuth.ts
+  useUser.ts
+  useDebounce.ts
+
+/providers                      # State managements lib or Other providers
+  store.ts
+  RTQQueryProvider.ts
+  ThemeProvider.ts
+
+/lib                        # Shared libraries/utilities (with external dependencies)
+  auth.ts                   # E.g., token parsing
+  fetcher.ts                # Axios/fetch wrapper
+  prisma.ts                 # Prisma client instance
+
+/services                   # Business logic, separated by domain
+  /auth
+    login.ts
+    logout.ts
+    register.ts
+    index.ts
+  /user
+    getUserProfile.ts
+    updateUser.ts
+    index.ts
+  /purchase
+    createOrder.ts
+    getOrderHistory.ts
+    index.ts
+
+/types                      # TypeScript types/interfaces
+  auth.d.ts
+  user.d.ts
+  purchase.d.ts
+  index.d.ts
+
+/constants                  # Application-wide constants
+  routes.ts
+  roles.ts
+  messages.ts
+
+/utils                     # Generic helpers without external dependencies
+  formatDate.ts
+  debounce.ts
+
+/proxy.ts[middleware.ts]    # Middleware logic (e.g., auth check)[Middleware is now proxy on next 16 beta version]
+.env.local                  # Environment variables
+/tsconfig.json              # TypeScript configuration
+/next.config.js             # Next.js configuration
+
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🧩 Component Naming Convention
 
-## Learn More
+-   **File Name:** Use kebab-case for filenames.  
+    Example: `my-best-component.tsx`
+    
+-   **Component Function Name:** Use PascalCase.  
+    Example:
+    
+    ```tsx
+    const MyBestComponent = () => {
+      // states will be here
+      // functions will be here
+      // side effects (useEffect) will be here
 
-To learn more about Next.js, take a look at the following resources:
+    }
+    
+    ```
+    
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+----------
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🧱 Good Component Design
 
-## Deploy on Vercel
+-   **Type Safety:** Always define TypeScript types or interfaces for props.
+    
+-   **Structure inside the component:**
+    
+    ```tsx
+    const MyComponent = ({ title }: Props) => {
+      // 1. State hooks
+      // 2. Functions/handlers
+      // 3. useEffect or other hooks
+      // 4. Return JSX
+    };
+    
+    ```
+----------
+## Tools Used
+- React Hook Form (For Form and Inputs), [Lib Link](https://www.npmjs.com/package/react-hook-form)
+- RTQ Query (For fetching and mutation), [Lib Link](https://redux-toolkit.js.org/rtk-query/overview)
+- Redux (For state Management) [Lib link](https://react-redux.js.org/introduction/getting-started)
+- Axios (For data fetching) [Lib Link](https://www.npmjs.com/package/axios)
+----------
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## ❗ Error Handling
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+-   Use the [`react-error-boundary`](https://www.npmjs.com/package/react-error-boundary) package to wrap important components/pages with error boundaries.
+    
+-   This improves UX by preventing app crashes due to unexpected component errors.
+    
+
+**Reference:**  
+📹 [Error Handling in React (Complete Tutorial)](https://www.youtube.com/watch?v=OQQAv8t3bfc)
+
+----------
+
+## ✅ Summary Checklist
+
+-   Use PascalCase for function names, kebab-case for file names
+    
+-   Co-locate component-only subcomponents
+    
+-   Define all prop types/interfaces
+    
+-   Organize files according to project folder structure
+    
+-   Separate logic into `/services`, `/lib`, and `/utils`
+    
+-   Use error boundaries for production-level error handling
+ 
